@@ -6,9 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 
 @Composable
-fun ActivityScreen(onBack: () -> Unit) {
+fun ActivityScreen(
+    onBack: () -> Unit,
+    viewModel: ActivityViewModel = hiltViewModel()
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -16,11 +20,14 @@ fun ActivityScreen(onBack: () -> Unit) {
     ) {
         Text("Memory Matching Game", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(16.dp))
-        Text("Game will be implemented here.")
 
-        Spacer(modifier = Modifier.height(32.dp))
-        Button(onClick = onBack) {
-            Text("Quit Game")
+        Button(
+            onClick = {
+                viewModel.saveScore(10)
+                onBack()
+            }
+        ) {
+            Text("Finish Game and Save Score (10)")
         }
     }
 }
